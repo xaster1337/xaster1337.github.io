@@ -1,250 +1,33 @@
-<!DOCTYPE html>
-<html lang="ru">
+<!doctype html>
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Сайт на обновлении</title>
-
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Техническое обслуживание</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            background:
-                radial-gradient(circle at 50% 40%, #171225 0%, #08080c 45%, #050507 100%);
-
-            color: #fff;
-            font-family: Inter, Arial, sans-serif;
-            overflow: hidden;
-        }
-
-        /* Фоновое свечение */
-        body::before {
-            content: "";
-            position: fixed;
-            width: 500px;
-            height: 500px;
-            background: #8b5cf6;
-            filter: blur(180px);
-            opacity: 0.12;
-            border-radius: 50%;
-            pointer-events: none;
-        }
-
-        .container {
-            width: min(90%, 600px);
-            text-align: center;
-            position: relative;
-            z-index: 1;
-        }
-
-        .icon {
-            width: 86px;
-            height: 86px;
-            margin: 0 auto 30px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            border: 1px solid rgba(255,255,255,.12);
-            border-radius: 24px;
-
-            background: rgba(255,255,255,.04);
-            backdrop-filter: blur(20px);
-
-            box-shadow:
-                0 0 50px rgba(139,92,246,.15),
-                inset 0 0 30px rgba(255,255,255,.02);
-
-            font-size: 38px;
-
-            animation: float 3s ease-in-out infinite;
-        }
-
-        h1 {
-            font-size: clamp(34px, 6vw, 54px);
-            font-weight: 700;
-            letter-spacing: -2px;
-            margin-bottom: 15px;
-        }
-
-        .gradient {
-            background: linear-gradient(90deg, #fff, #b9a2ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .description {
-            color: #8d8d99;
-            font-size: 16px;
-            line-height: 1.6;
-            max-width: 470px;
-            margin: 0 auto 35px;
-        }
-
-        .status {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-
-            padding: 9px 15px;
-            margin-bottom: 25px;
-
-            border-radius: 999px;
-            border: 1px solid rgba(255,255,255,.08);
-            background: rgba(255,255,255,.035);
-
-            color: #aaa;
-            font-size: 13px;
-        }
-
-        .dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #a78bfa;
-
-            box-shadow: 0 0 12px #a78bfa;
-
-            animation: pulse 1.5s infinite;
-        }
-
-        .progress {
-            width: 100%;
-            height: 5px;
-
-            background: rgba(255,255,255,.07);
-            border-radius: 20px;
-            overflow: hidden;
-
-            margin-bottom: 12px;
-        }
-
-        .progress-bar {
-            height: 100%;
-            width: 68%;
-
-            border-radius: inherit;
-
-            background: linear-gradient(
-                90deg,
-                #7c3aed,
-                #a78bfa,
-                #c4b5fd
-            );
-
-            box-shadow: 0 0 18px rgba(139,92,246,.6);
-
-            animation: loading 3s ease-in-out infinite alternate;
-        }
-
-        .percent {
-            display: flex;
-            justify-content: space-between;
-
-            color: #666672;
-            font-size: 12px;
-        }
-
-        footer {
-            margin-top: 50px;
-            color: #4f4f59;
-            font-size: 12px;
-        }
-
-        @keyframes pulse {
-            0%, 100% {
-                opacity: .4;
-                transform: scale(.8);
-            }
-
-            50% {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        @keyframes float {
-            0%, 100% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(-7px);
-            }
-        }
-
-        @keyframes loading {
-            from {
-                width: 62%;
-            }
-
-            to {
-                width: 76%;
-            }
-        }
-
-        @media (max-width: 500px) {
-            .icon {
-                width: 72px;
-                height: 72px;
-                border-radius: 20px;
-                font-size: 32px;
-            }
-
-            .description {
-                font-size: 14px;
-            }
-        }
+        body { text-align: center; padding: 150px; }
+        h1 { font-size: 50px; }
+        body { font: 20px Helvetica, sans-serif; color: #333; }
+        article { display: block; text-align: left; width: 650px; margin: 0 auto; }
+        a { color: #dc8100; text-decoration: none; }
+        a:hover { color: #333; text-decoration: none; }
     </style>
 </head>
-
 <body>
-
-    <main class="container">
-
-        <div class="icon">
-            ⚙
-        </div>
-
-        <div class="status">
-            <span class="dot"></span>
-            Идёт обновление
-        </div>
-
-        <h1>
-            Сайт на <span class="gradient">обновлении</span>
-        </h1>
-
-        <p class="description">
-            Мы сейчас обновляем сайт и добавляем новые функции.
-            Пожалуйста, зайдите немного позже.
+<article>
+    <h1>Сайт скоро откроется!</h1>
+    <div>
+        <p>
+            В настоящий момент на сайте проводятся работы по обслуживанию.
+            Пожалуйста, зайдите через некоторое время. Приносим извинения за неудобства.
         </p>
-
-        <div class="progress">
-            <div class="progress-bar"></div>
-        </div>
-
-        <div class="percent">
-            <span>Обновление</span>
-            <span>68%</span>
-        </div>
-
-        <footer>
-            © 2026 · Скоро вернёмся
-        </footer>
-
-    </main>
-
+        <p>&mdash; Ваш <span id="site-name">сайт</span></p>
+    </div>
+</article>
+<script type="text/javascript">
+    var host = window.location.hostname;
+    var site = document.getElementById('site-name');
+    site.innerHTML = host;
+</script>
 </body>
 </html>
