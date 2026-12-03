@@ -8,6 +8,6 @@ return {
     [4480809144] = {
         Name = "Granny: Multiplayer",
         Version = "1.0.0",
-        Url = "https://xaster1337.github.io/master/Wastflow.lol/Modules/4480809144/main.luau",
+        Url = "https://raw.githubusercontent.com/xaster1337/xaster1337.github.io/master/Wastflow.lol/Modules/4480809144/main.luau",
     },
 }
