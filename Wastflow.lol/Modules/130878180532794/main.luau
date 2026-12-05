@@ -1,5 +1,5 @@
 --!nonstrict
---[[ RoChess! v1.0.0 - Wastflow.lol module ]]--
+--[[ RoChess! v1.0.1 - Wastflow.lol module ]]--
 return function(ctx)
 	local Players = ctx.Players or game:GetService("Players")
 	local RunService = ctx.RunService or game:GetService("RunService")
