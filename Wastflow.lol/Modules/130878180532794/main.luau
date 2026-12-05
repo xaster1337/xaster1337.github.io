@@ -92,11 +92,44 @@ return function(ctx)
 	-- =================================================================================
 	-- engine helpers (all on private engine instances)
 	-- =================================================================================
-	local function buildEngine(fen, ucis)
-		local ok, eng = pcall(Bot.buildEngine, fen, ucis)
-		if ok and type(eng) == "table" then return eng end
-		return nil
-	end
+    local function buildEngine(fen, ucis)
+        if type(fen) ~= "string" then
+            Log("[RoChess] Invalid FEN type: " .. typeof(fen))
+            return nil
+        end
+    
+        if type(ucis) ~= "table" then
+            Log("[RoChess] Invalid UCIS type: " .. typeof(ucis))
+            return nil
+        end
+    
+        local ok, eng = pcall(Bot.buildEngine, fen, ucis)
+    
+        if not ok then
+            Log("[RoChess] buildEngine ERROR: " .. tostring(eng))
+            return nil
+        end
+    
+        if type(eng) ~= "table" then
+            Log("[RoChess] buildEngine returned: " .. typeof(eng))
+            Log("[RoChess] Value: " .. tostring(eng))
+            return nil
+        end
+    
+        local valid, err = pcall(function()
+            assert(type(eng.legalMoves) == "function", "Missing legalMoves")
+            assert(type(eng.pieceAt) == "function", "Missing pieceAt")
+            assert(type(eng.makeMove) == "function", "Missing makeMove")
+            assert(type(eng.undoMove) == "function", "Missing undoMove")
+        end)
+    
+        if not valid then
+            Log("[RoChess] Invalid engine: " .. tostring(err))
+            return nil
+        end
+    
+        return eng
+    end
 	local function moveInfo(eng, m)
 		local f, t = Engine.moveSquares64(m)
 		local mover = eng.side
