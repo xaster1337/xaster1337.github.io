@@ -92,44 +92,51 @@ return function(ctx)
 	-- =================================================================================
 	-- engine helpers (all on private engine instances)
 	-- =================================================================================
+
     local function buildEngine(fen, ucis)
         if type(fen) ~= "string" then
-            Log("[RoChess] Invalid FEN type: " .. typeof(fen))
+            Log("[RoChess] Invalid FEN: " .. typeof(fen))
             return nil
         end
     
         if type(ucis) ~= "table" then
-            Log("[RoChess] Invalid UCIS type: " .. typeof(ucis))
+            Log("[RoChess] Invalid UCIS: " .. typeof(ucis))
             return nil
         end
     
-        local ok, eng = pcall(Bot.buildEngine, fen, ucis)
+        local ok, eng = pcall(Engine.new, fen)
     
-        if not ok then
-            Log("[RoChess] buildEngine ERROR: " .. tostring(eng))
+        if not ok or type(eng) ~= "table" then
+            Log("[RoChess] Engine.new failed: " .. tostring(eng))
             return nil
         end
     
-        if type(eng) ~= "table" then
-            Log("[RoChess] buildEngine returned: " .. typeof(eng))
-            Log("[RoChess] Value: " .. tostring(eng))
-            return nil
-        end
+        for i, uci in ipairs(ucis) do
+            if type(uci) ~= "string" then
+                Log("[RoChess] Invalid UCI at ply " .. i)
+                return nil
+            end
     
-        local valid, err = pcall(function()
-            assert(type(eng.legalMoves) == "function", "Missing legalMoves")
-            assert(type(eng.pieceAt) == "function", "Missing pieceAt")
-            assert(type(eng.makeMove) == "function", "Missing makeMove")
-            assert(type(eng.undoMove) == "function", "Missing undoMove")
-        end)
+            local success, move = pcall(eng.moveFromUci, eng, uci)
     
-        if not valid then
-            Log("[RoChess] Invalid engine: " .. tostring(err))
-            return nil
+            if not success or not move then
+                Log(("[RoChess] Invalid move at ply %d: %s"):format(
+                    i, tostring(uci)
+                ))
+                return nil
+            end
+    
+            local applied, err = pcall(eng.makeMove, eng, move)
+    
+            if not applied then
+                Log("[RoChess] makeMove failed: " .. tostring(err))
+                return nil
+            end
         end
     
         return eng
     end
+
 	local function moveInfo(eng, m)
 		local f, t = Engine.moveSquares64(m)
 		local mover = eng.side
